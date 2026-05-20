@@ -1,4 +1,5 @@
 import { cn } from '@/lib/utils'
+import PropTypes from "prop-types";
 
 export default function Input({
   label,
@@ -15,14 +16,15 @@ export default function Input({
   return (
     <div className="mb-6">
       {label && (
-        <label 
-          htmlFor={name} 
+        <label
+          htmlFor={name}
           className="block text-sm font-bold text-foreground mb-2 uppercase tracking-widest opacity-70"
         >
           {label}
           {required && <span className="text-destructive ml-1">*</span>}
         </label>
       )}
+
       <input
         type={type}
         id={name}
@@ -41,9 +43,25 @@ export default function Input({
           className
         )}
       />
+
       {error && (
-        <p className="mt-2 text-sm font-bold text-destructive uppercase tracking-wide">{error}</p>
+        <p className="mt-2 text-sm font-bold text-destructive uppercase tracking-wide">
+          {error}
+        </p>
       )}
     </div>
   )
 }
+
+Input.propTypes = {
+  label: PropTypes.string,
+  type: PropTypes.string,
+  name: PropTypes.string,
+  value: PropTypes.string,
+  onChange: PropTypes.func,
+  placeholder: PropTypes.string,
+  error: PropTypes.string,
+  required: PropTypes.bool,
+  disabled: PropTypes.bool,
+  className: PropTypes.string,
+};
